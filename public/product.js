@@ -26,7 +26,7 @@
         { id: 14, name: 'Scented Candle', category: 'house', price: 4800, description: 'Soy wax candle with lavender scent.', image: 'https://i.pinimg.com/236x/ee/89/db/ee89db66699a9735ae22df44ad01cea3.jpg' },
         { id: 15, name: 'Woven Storage Basket', category: 'house', price: 7200, description: 'Handwoven seagrass basket.', image: 'https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=400&q=80' },
         { id: 16, name: 'Wooden Picture Frame', category: 'house', price: 5200, description: 'A4 solid oak picture frame.', image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=400&q=80' },
-        { id: 17, name: 'Door Mat', category: 'house', price: 6000, description: 'Durable coir door mat.', image: '`https://i.pinimg.com/736x/74/51/2e/74512e33fc1d862880ad96ea9a57c2a8.jpg' },
+        { id: 17, name: 'Door Mat', category: 'house', price: 6000, description: 'Durable coir door mat.', image: 'https://i.pinimg.com/736x/74/51/2e/74512e33fc1d862880ad96ea9a57c2a8.jpg' },
         { id: 18, name: 'Laundry Hamper', category: 'house', price: 9500, description: 'Fabric laundry hamper with handles.', image: 'https://i.pinimg.com/736x/ba/6e/59/ba6e5963008e031cdfbfa4ab3c40637b.jpg' },
         { id: 19, name: 'Wall Clock', category: 'house', price: 8500, description: 'Minimalist wooden wall clock.', image: 'https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&w=400&q=80' },
         { id: 20, name: 'Throw Pillow Cover', category: 'house', price: 4500, description: 'Cotton canvas pillow cover.', image: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=400&q=80' },

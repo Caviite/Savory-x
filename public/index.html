@@ -4,106 +4,496 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Savory-X | Loading</title>
-    <meta name="description" content="Welcome to Savory-X.">
+    <title>Savory-X | Welcome</title>
+    <meta name="description" content="Thoughtful essentials for your kitchen, home and workspace.">
+    <meta name="theme-color" content="#faf9f7">
+    <link rel="preload" href="images/hero.jpg" as="image">
     <link rel="preload" href="images/logo.png" as="image">
 
     <style>
-        /* ---------- Design Tokens ---------- */
+        /* ---------- Design tokens (same as the shop) ---------- */
         :root {
             --bg: #faf9f7;
-            /* Page background */
+            --brown-900: #3b2a1d;
+            --brown-800: #55361b;
             --brown-700: #6b4423;
-            /* Main brown for spinner */
             --brown-100: #efe6dc;
-            /* Soft brown for spinner track */
+            --blue-600: #3d6490;
+            --blue-100: #e3edf6;
+            --grey-300: #d8d5d0;
+            --grey-600: #5c5750;
+            --green: #2f5d3a;
+            --green-bg: #e6f2ea;
+            --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+            --font-heading: Georgia, "Times New Roman", serif;
+            --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
         }
 
-        /* ---------- Reset & Layout ---------- */
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            margin: 0;
             min-height: 100vh;
-            background-color: var(--bg);
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            min-height: 100svh;
+            overflow-x: hidden;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            line-height: 1.5;
+            color: var(--brown-900);
+            background: var(--bg);
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--blue-600);
+            outline-offset: 3px;
+        }
+
+        /* ---------- Background: house, kitchen and workspace products ---------- */
+        .stage {
+            position: fixed;
+            inset: 0 0 auto 0;
+            height: 62vh;
+            height: 62svh;
             overflow: hidden;
+            z-index: 0;
+            background: var(--blue-100);
         }
 
-        /* ---------- Logo ---------- */
-        .logo-container {
-            width: clamp(120px, 30vw, 180px);
-            /* Entrance animation for a sleek feel */
+        /* soft fade into the page colour under the picture (phones) */
+        .stage::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(250, 249, 247, 0) 55%, var(--bg) 100%);
+        }
+
+        .stage-img {
+            position: absolute;
+            inset: -5%;
+            background: url("images/hero.jpg") 78% center / cover no-repeat;
+            translate: var(--px, 0px) var(--py, 0px);
+            transition: translate 0.5s ease-out;
+            animation: bg-in 1.6s var(--ease) backwards, drift 32s ease-in-out 1.6s infinite alternate;
+        }
+
+        /* ---------- Layout ---------- */
+        .welcome {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: flex-end;
+            min-height: 100vh;
+            min-height: 100svh;
+            padding: 36vh 1rem 1.25rem;
+            padding-top: 36svh;
+            perspective: 1600px;
+            overflow-x: clip;
+        }
+
+        /* ---------- The welcome card ---------- */
+        .card {
+            --rx: 0deg;
+            --ry: 0deg;
+            width: 100%;
+            max-width: 32rem;
+            margin: 0 auto;
+            padding: 1.5rem 1.35rem 1.35rem;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.86);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow:
+                0 2px 4px rgba(59, 42, 29, 0.06),
+                0 40px 80px -30px rgba(59, 42, 29, 0.45);
+            transform: rotateX(var(--rx)) rotateY(var(--ry));
+            transition: transform 0.25s ease-out;
+            animation: card-in 1s var(--ease) 0.15s backwards;
+        }
+
+        @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+            .card {
+                background: rgba(255, 255, 255, 0.66);
+                -webkit-backdrop-filter: blur(18px) saturate(1.2);
+                backdrop-filter: blur(18px) saturate(1.2);
+            }
+        }
+
+        .card.is-tilting {
+            transition: transform 0.08s linear;
+        }
+
+        /* Same exit as the admin sign-in: the card swings away like a door */
+        .card.is-leaving {
+            transform: perspective(1400px) rotateY(-80deg) translateZ(-120px) scale(0.92);
             opacity: 0;
-            transform: translateY(10px) scale(0.95);
-            animation: fadeUp 1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+            transition: transform 0.65s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.55s ease-in 0.1s;
+            pointer-events: none;
         }
 
-        .logo-container img {
+        /* Entering the shop: the card glides towards you */
+        .card.is-zooming {
+            transform: perspective(1400px) translateZ(170px) scale(1.05);
+            opacity: 0;
+            transition: transform 0.6s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.5s ease-in 0.1s;
+            pointer-events: none;
+        }
+
+        /* fades the page to cream while it leaves, so there is no hard flash */
+        .veil {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            background: var(--bg);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.55s ease 0.2s;
+        }
+
+        .is-exiting .veil {
+            opacity: 1;
+        }
+
+        /* ---------- Card content ---------- */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .badge {
+            flex: none;
+            width: 3.6rem;
+            height: 3.6rem;
+            overflow: hidden;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #fff, var(--brown-100));
+            box-shadow:
+                0 12px 24px -12px rgba(107, 68, 35, 0.6),
+                inset 0 0 0 1px rgba(107, 68, 35, 0.12);
+            animation: bob 5s ease-in-out infinite alternate;
+        }
+
+        .badge img {
             display: block;
             width: 100%;
-            height: auto;
-            /* Optional drop shadow to make it pop slightly off the white bg */
-            filter: drop-shadow(0 4px 12px rgba(59, 42, 29, 0.08));
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 45%;
         }
 
-        /* ---------- Spinner ---------- */
-        .spinner-wrapper {
-            margin-top: 2.5rem;
-            opacity: 0;
-            /* Appears slightly after the logo */
-            animation: fadeIn 1s ease forwards 0.4s;
+        .wordmark {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
         }
 
-        .spinner {
-            width: 32px;
-            height: 32px;
-            border: 3px solid var(--brown-100);
-            border-top-color: var(--brown-700);
-            border-radius: 50%;
-            animation: spin 0.7s linear infinite;
+        .eyebrow {
+            margin: 0 0 0.4rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--blue-600);
+        }
+
+        h1 {
+            margin: 0 0 0.7rem;
+            font-family: var(--font-heading);
+            font-size: clamp(1.75rem, 6.2vw, 2.5rem);
+            font-weight: 700;
+            line-height: 1.12;
+            text-wrap: balance;
+        }
+
+        .lead {
+            margin: 0;
+            color: var(--grey-600);
+            text-wrap: pretty;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1.1rem 0 1.4rem;
+            padding: 0;
+            list-style: none;
+        }
+
+        .tags li {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.8rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid var(--grey-300);
+            border-radius: 999px;
+        }
+
+        .tags svg,
+        .btn svg {
+            flex: none;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .tags svg {
+            width: 1rem;
+            height: 1rem;
+            stroke-width: 2;
+            color: var(--brown-700);
+        }
+
+        /* ---------- Buttons ---------- */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            flex: 1 1 100%;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            min-height: 3rem;
+            padding: 0.7rem 1.4rem;
+            font: inherit;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--brown-700);
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid var(--brown-700);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: transform 0.15s var(--ease), box-shadow 0.15s, background 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .btn svg {
+            width: 1.2rem;
+            height: 1.2rem;
+            stroke-width: 2.2;
+        }
+
+        .btn-primary {
+            color: #fff;
+            background: linear-gradient(135deg, var(--brown-700), var(--brown-800));
+            box-shadow: 0 14px 26px -12px rgba(107, 68, 35, 0.75);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 30px -12px rgba(107, 68, 35, 0.8);
+        }
+
+        .btn-primary:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        .arrow {
+            transition: transform 0.2s var(--ease);
+        }
+
+        .btn-ghost:hover {
+            background: var(--brown-100);
+            color: var(--brown-800);
+            border-color: var(--brown-800);
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0) scale(0.99);
+        }
+
+        /* the padlock opens when you choose Admin login */
+        .lock-shackle {
+            transform-origin: 32px 21px;
+            transition: transform 0.5s var(--ease);
+        }
+
+        .btn.is-open {
+            color: var(--green);
+            background: var(--green-bg);
+            border-color: var(--green);
+        }
+
+        .btn.is-open .lock-shackle {
+            transform: translateY(-3px) rotate(38deg);
+        }
+
+        .note {
+            margin: 1.1rem 0 0;
+            font-size: 0.85rem;
+            text-align: center;
+            color: var(--grey-600);
+        }
+
+        /* ---------- Entrance: items rise one after another ---------- */
+        .rise {
+            animation: rise 0.8s var(--ease) backwards;
+            animation-delay: calc(var(--i, 0) * 90ms + 350ms);
         }
 
         /* ---------- Animations ---------- */
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
+        @keyframes card-in {
+            from {
+                opacity: 0;
+                translate: 0 60px;
+                rotate: x 22deg;
+                scale: 0.94;
             }
         }
 
-        @keyframes fadeUp {
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
+        @keyframes rise {
+            from {
+                opacity: 0;
+                translate: 0 18px;
             }
         }
 
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
+        @keyframes bg-in {
+            from {
+                opacity: 0;
+                scale: 1.12;
             }
         }
 
-        /* Respect user preferences */
+        @keyframes drift {
+            from {
+                transform: scale(1) translate3d(0, 0, 0);
+            }
+
+            to {
+                transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
+            }
+        }
+
+        @keyframes bob {
+            from {
+                translate: 0 -3px;
+            }
+
+            to {
+                translate: 0 4px;
+            }
+        }
+
+        /* ---------- Phones: keep everything on one screen ---------- */
+        @media (max-width: 519px) {
+            .welcome {
+                padding-top: 31vh;
+                padding-top: 31svh;
+            }
+
+            .tags {
+                gap: 0.4rem;
+                margin: 0.95rem 0 1.2rem;
+            }
+
+            .tags li {
+                gap: 0.35rem;
+                padding: 0.3rem 0.65rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Short phones: a more compact card so both buttons stay in view */
+        @media (max-width: 519px) and (max-height: 720px) {
+            .welcome {
+                padding-top: 17vh;
+                padding-top: 17svh;
+            }
+
+            .card {
+                padding: 1.15rem 1.15rem 1.1rem;
+            }
+
+            .brand {
+                margin-bottom: 0.8rem;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .lead {
+                display: none;
+            }
+
+            .tags {
+                margin: 0.8rem 0 1rem;
+            }
+
+            .btn {
+                min-height: 2.9rem;
+                padding-block: 0.55rem;
+            }
+
+            .note {
+                margin-top: 0.8rem;
+            }
+        }
+
+        /* ---------- Larger screens ---------- */
+        @media (min-width: 520px) {
+            .btn {
+                flex: 1 1 auto;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .stage {
+                height: 100vh;
+                height: 100svh;
+            }
+
+            .stage::after {
+                background: linear-gradient(90deg, rgba(250, 249, 247, 0.55) 0%, rgba(250, 249, 247, 0.12) 48%, rgba(250, 249, 247, 0) 70%);
+            }
+
+            .stage-img {
+                background-position: 70% center;
+            }
+
+            .welcome {
+                align-items: center;
+                padding: 2rem clamp(1.5rem, 7vw, 7rem);
+            }
+
+            .card {
+                margin: 0;
+                padding: 2.1rem 2.1rem 1.75rem;
+            }
+
+            .btn {
+                flex: 0 1 auto;
+            }
+
+            .note {
+                text-align: left;
+            }
+        }
+
+        /* ---------- Respect user preferences ---------- */
         @media (prefers-reduced-motion: reduce) {
 
-            .logo-container,
-            .spinner-wrapper {
-                animation: none;
-                opacity: 1;
-                transform: none;
-            }
-
-            .spinner {
-                animation: spin 1.5s linear infinite;
-                /* Keep it spinning but slower */
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
             }
         }
     </style>
@@ -111,22 +501,167 @@
 
 <body>
 
-    <div class="logo-container">
-        <!-- Replace 'logo.png' with the exact file name of your image if it differs -->
-        <img src="images/logo.png" alt="Savory-X Logo">
+    <!-- Background picture -->
+    <div class="stage" aria-hidden="true">
+        <div class="stage-img" id="stage-img"></div>
     </div>
 
-    <div class="spinner-wrapper" aria-label="Loading" role="status">
-        <div class="spinner"></div>
-    </div>
+    <main class="welcome">
+        <div class="card" id="card">
+
+            <div class="brand rise" style="--i: 0">
+                <div class="badge">
+                    <img src="images/logo.png" alt="" width="896" height="1200">
+                </div>
+                <span class="wordmark">Savory-X</span>
+            </div>
+
+            <p class="eyebrow rise" style="--i: 1">Welcome</p>
+            <h1 class="rise" style="--i: 2">Thoughtful essentials for your kitchen, home and workspace.</h1>
+            <p class="lead rise" style="--i: 3">Simple, well-made things for the places you live and work in.</p>
+
+            <ul class="tags rise" style="--i: 4" aria-label="What we sell">
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M5 8h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V8zM16 9h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2" />
+                    </svg>
+                    Kitchen
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6" />
+                    </svg>
+                    Home
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M3 5h18v11H3zM8 20h8M12 16v4" />
+                    </svg>
+                    Workspace
+                </li>
+            </ul>
+
+            <div class="actions rise" style="--i: 5">
+                <a class="btn btn-primary" id="shop-link" href="home.html">
+                    Shop now
+                    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                </a>
+                <a class="btn btn-ghost" id="login-link" href="admin.html">
+                    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" style="overflow: visible">
+                        <g class="lock-shackle">
+                            <path d="M16 21v-5a8 8 0 0 1 16 0v5" />
+                        </g>
+                        <rect x="11" y="21" width="26" height="20" rx="5" />
+                    </svg>
+                    Admin login
+                </a>
+            </div>
+
+            <p class="note rise" style="--i: 6">Pay by bank transfer &middot; Track every order</p>
+        </div>
+    </main>
+
+    <div class="veil" aria-hidden="true"></div>
 
     <script>
-        // Wait for 4 seconds (4000ms) then redirect to the home page
-        window.addEventListener('DOMContentLoaded', function () {
-            setTimeout(function () {
-                window.location.href = 'home.html';
-            }, 3000);
-        });
+        (function () {
+            'use strict';
+
+            var card = document.getElementById('card');
+            var stageImg = document.getElementById('stage-img');
+            var shopLink = document.getElementById('shop-link');
+            var loginLink = document.getElementById('login-link');
+            var leaving = false;
+            var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+            function reducedMotion() {
+                return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            }
+
+            function wait(ms) {
+                return new Promise(function (resolve) { setTimeout(resolve, ms); });
+            }
+
+            // Let the browser handle Ctrl/Cmd/Shift clicks and middle clicks (new tab)
+            function isPlainClick(event) {
+                return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+            }
+
+            function leave(url, exitClass, beforeExit, beforeMs) {
+                if (leaving) return;
+                leaving = true;
+                card.style.setProperty('--rx', '0deg');
+                card.style.setProperty('--ry', '0deg');
+
+                if (reducedMotion()) {
+                    window.location.href = url;
+                    return;
+                }
+
+                (async function () {
+                    if (beforeExit) {
+                        beforeExit();
+                        await wait(beforeMs);
+                    }
+                    card.classList.add(exitClass);
+                    document.body.classList.add('is-exiting');
+                    await wait(700);
+                    window.location.href = url;
+                })();
+            }
+
+            // Admin login: the padlock opens, then the card swings away like a door
+            loginLink.addEventListener('click', function (event) {
+                if (!isPlainClick(event)) return;
+                event.preventDefault();
+                leave(loginLink.getAttribute('href'), 'is-leaving', function () {
+                    loginLink.classList.add('is-open');
+                }, 600);
+            });
+
+            // Shop now: the card glides towards you
+            shopLink.addEventListener('click', function (event) {
+                if (!isPlainClick(event)) return;
+                event.preventDefault();
+                leave(shopLink.getAttribute('href'), 'is-zooming');
+            });
+
+            // Coming back with the Back button should show the page again, not a blank screen
+            window.addEventListener('pageshow', function (event) {
+                if (!event.persisted) return;
+                leaving = false;
+                card.classList.remove('is-leaving', 'is-zooming');
+                document.body.classList.remove('is-exiting');
+                loginLink.classList.remove('is-open');
+            });
+
+            // Gentle 3D tilt and background parallax (mouse only)
+            var frame = null;
+            document.addEventListener('pointermove', function (event) {
+                if (!finePointer || event.pointerType !== 'mouse' || reducedMotion() || leaving) return;
+                if (frame) return;
+                frame = requestAnimationFrame(function () {
+                    frame = null;
+                    var px = event.clientX / window.innerWidth - 0.5;
+                    var py = event.clientY / window.innerHeight - 0.5;
+                    card.classList.add('is-tilting');
+                    card.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg');
+                    card.style.setProperty('--ry', (px * 9).toFixed(2) + 'deg');
+                    stageImg.style.setProperty('--px', (-px * 22).toFixed(1) + 'px');
+                    stageImg.style.setProperty('--py', (-py * 14).toFixed(1) + 'px');
+                });
+            });
+
+            document.documentElement.addEventListener('pointerleave', function () {
+                card.classList.remove('is-tilting');
+                card.style.setProperty('--rx', '0deg');
+                card.style.setProperty('--ry', '0deg');
+                stageImg.style.setProperty('--px', '0px');
+                stageImg.style.setProperty('--py', '0px');
+            });
+        })();
     </script>
 </body>
 

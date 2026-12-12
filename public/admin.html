@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin | Savory-X</title>
+    <meta name="description" content="Savory-X store manager.">
+    <link rel="stylesheet" href="product.css">
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+</head>
+
+<body class="adm-body adm-login-mode" data-page="admin">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- HEADER (same as home, products, cart, checkout and track) -->
+    <header class="site-header">
+        <a class="brand-group" href="home.html">
+            <img class="logo" src="images/logo.png" alt="" width="32" height="32">
+            <span class="brand">Savory-X</span>
+        </a>
+    </header>
+
+
+    <main id="main" class="adm-main" tabindex="-1">
+
+
+        <noscript>
+            <p class="adm-noscript">The admin page needs JavaScript. Please turn it on and refresh the page.</p>
+        </noscript>
+
+        <!-- ============ LOGIN ============ -->
+        <section id="login-view" class="adm-login" aria-labelledby="login-heading">
+            <div class="adm-login-card" id="login-card">
+
+                <!-- Brand scene (decorative, with a short tagline) -->
+                <div class="adm-scene">
+                    <div class="adm-scene-bg" aria-hidden="true"></div>
+
+                    <div class="adm-cubes" aria-hidden="true">
+                        <div class="adm-float adm-float-1">
+                            <div class="adm-cube adm-cube-lg">
+                                <i></i><i></i><i></i><i></i><i></i><i></i>
+                            </div>
+                        </div>
+                        <div class="adm-float adm-float-2">
+                            <div class="adm-cube adm-cube-md">
+                                <i></i><i></i><i></i><i></i><i></i><i></i>
+                            </div>
+                        </div>
+                        <div class="adm-float adm-float-3">
+                            <div class="adm-cube adm-cube-sm">
+                                <i></i><i></i><i></i><i></i><i></i><i></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="adm-scene-text">
+                        <p class="adm-eyebrow adm-eyebrow-light">Store manager</p>
+                        <p class="adm-scene-title">Your shop,<br>in your hands.</p>
+                        <p class="adm-scene-copy">Add products, update stock and keep every price up to date.</p>
+                    </div>
+                </div>
+
+                <!-- Sign-in form -->
+                <div class="adm-login-panel">
+                    <div class="adm-lock" id="lock" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" focusable="false">
+                            <g class="adm-lock-shackle">
+                                <path d="M16 21v-5a8 8 0 0 1 16 0v5" />
+                            </g>
+                            <rect class="adm-lock-body" x="11" y="21" width="26" height="20" rx="5" />
+                            <circle class="adm-lock-key" cx="24" cy="29.5" r="2.6" />
+                            <path class="adm-lock-key" d="M24 31v4" />
+                        </svg>
+                    </div>
+
+                    <h1 id="login-heading">Welcome back</h1>
+                    <p class="adm-sub">Sign in to manage your store.</p>
+
+                    <p id="login-error" class="adm-login-error" role="alert" hidden></p>
+
+                    <form id="login-form" novalidate>
+                        <div class="adm-float-field">
+                            <input id="username" name="username" type="text" placeholder=" " autocomplete="username"
+                                autocapitalize="none" spellcheck="false" required>
+                            <label for="username">Username</label>
+                            <svg class="adm-field-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <circle cx="12" cy="8" r="4" />
+                                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+                            </svg>
+                        </div>
+
+                        <div class="adm-float-field">
+                            <input id="password" name="password" type="password" placeholder=" "
+                                autocomplete="current-password" required>
+                            <label for="password">Password</label>
+                            <svg class="adm-field-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <rect x="5" y="11" width="14" height="10" rx="3" />
+                                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                            </svg>
+                            <button type="button" class="adm-reveal" id="reveal-btn" aria-pressed="false"
+                                aria-label="Show password">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                    <path class="adm-slash" d="M4 4l16 16" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <button type="submit" class="btn adm-submit" id="login-btn">
+                            <span class="adm-submit-label">Sign in</span>
+                            <span class="adm-spinner" aria-hidden="true"></span>
+                        </button>
+                    </form>
+
+                    <p class="adm-note">Authorised store staff only.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ DASHBOARD ============ -->
+        <div id="dashboard" class="adm-dashboard" hidden>
+
+            
+
+            <div class="adm-top">
+                <div>
+                    <p class="adm-eyebrow">Store manager</p>
+                    <h1 id="dashboard-heading" tabindex="-1">Hello, <span id="admin-name">owner</span></h1>
+                    <p class="adm-sub">Here is how your shop looks right now.</p>
+                </div>
+                <div class="adm-top-actions">
+                    <button type="button" class="btn adm-add" id="add-btn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
+                        Add product
+                    </button>
+                    <button type="button" class="btn adm-ghost" id="logout-btn">Log out</button>
+                </div>
+            </div>
+
+            <!-- Summary tiles -->
+            <ul class="adm-stats" id="stats" aria-label="Shop summary">
+                <li class="adm-stat" data-tilt>
+                    <span class="adm-stat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8" />
+                        </svg>
+                    </span>
+                    <span class="adm-stat-value" id="stat-products" data-format="number">0</span>
+                    <span class="adm-stat-label">Products</span>
+                </li>
+                <li class="adm-stat" data-tilt>
+                    <span class="adm-stat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M4 7h16v12H4zM4 7l2-3h12l2 3M9 12h6" />
+                        </svg>
+                    </span>
+                    <span class="adm-stat-value" id="stat-units" data-format="number">0</span>
+                    <span class="adm-stat-label">Units in stock</span>
+                </li>
+                <li class="adm-stat" data-tilt>
+                    <span class="adm-stat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
+                        </svg>
+                    </span>
+                    <span class="adm-stat-value" id="stat-value" data-format="money">₦0</span>
+                    <span class="adm-stat-label">Stock value</span>
+                </li>
+                <li class="adm-stat adm-stat-alert" data-tilt>
+                    <span class="adm-stat-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M12 3l10 18H2L12 3zM12 10v5M12 18v.5" />
+                        </svg>
+                    </span>
+                    <span class="adm-stat-value" id="stat-low" data-format="number">0</span>
+                    <span class="adm-stat-label">Low or out of stock</span>
+                </li>
+            </ul>
+
+            <!-- Products -->
+            <section class="adm-products" aria-labelledby="list-heading">
+                <div class="adm-toolbar">
+                    <h2 id="list-heading" tabindex="-1">Products <span class="adm-count" id="product-count"
+                            aria-live="polite"></span></h2>
+
+                    <div class="adm-search">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="M20 20l-3.5-3.5" />
+                        </svg>
+                        <label for="filter" class="visually-hidden">Search products by name or category</label>
+                        <input id="filter" type="search" placeholder="Search products" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="adm-chips" role="group" aria-label="Filter by category">
+                    <button type="button" class="adm-chip-btn" data-cat="all" aria-pressed="true">All</button>
+                    <button type="button" class="adm-chip-btn" data-cat="kitchen" aria-pressed="false">Kitchen</button>
+                    <button type="button" class="adm-chip-btn" data-cat="house" aria-pressed="false">House</button>
+                    <button type="button" class="adm-chip-btn" data-cat="workspace"
+                        aria-pressed="false">Workspace</button>
+                </div>
+
+                <ul id="product-list" class="adm-grid"></ul>
+
+                <div id="list-state" class="adm-state" hidden>
+                    <p class="adm-state-title" id="state-title"></p>
+                    <p id="state-text"></p>
+                    <button type="button" class="btn adm-ghost" id="state-btn" hidden>Try again</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ============ ADD / EDIT DIALOG ============ -->
+    <dialog id="product-dialog" class="adm-dialog" aria-labelledby="dialog-title">
+        <form id="product-form" novalidate>
+            <div class="adm-dialog-head">
+                <h2 id="dialog-title">Add a product</h2>
+                <button type="button" class="adm-close" id="dialog-close" aria-label="Close">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M6 6l12 12M18 6L6 18" />
+                    </svg>
+                </button>
+            </div>
+
+            <div id="form-error" class="adm-form-error" role="alert" tabindex="-1" hidden></div>
+
+            <div class="adm-form-grid">
+                <div class="adm-field">
+                    <label for="name">Name <span class="adm-req">(required)</span></label>
+                    <input id="name" type="text" maxlength="100" autocomplete="off" required>
+                </div>
+
+                <div class="adm-field">
+                    <label for="category">Category <span class="adm-req">(required)</span></label>
+                    <select id="category" required>
+                        <option value="">Choose a category</option>
+                        <option value="kitchen">Kitchen</option>
+                        <option value="house">House</option>
+                        <option value="workspace">Workspace</option>
+                    </select>
+                </div>
+
+                <div class="adm-field">
+                    <label for="price">Price in ₦ <span class="adm-req">(required)</span></label>
+                    <input id="price" type="number" min="0" step="any" inputmode="decimal" required>
+                </div>
+
+                <div class="adm-field">
+                    <label for="stock">Stock <span class="adm-req">(required)</span></label>
+                    <input id="stock" type="number" min="0" step="1" inputmode="numeric" required>
+                </div>
+
+                <div class="adm-field">
+                    <label for="material">Material</label>
+                    <input id="material" type="text" maxlength="100" autocomplete="off">
+                </div>
+
+                <div class="adm-field">
+                    <label for="size">Size</label>
+                    <input id="size" type="text" maxlength="100" autocomplete="off">
+                </div>
+
+                <div class="adm-field adm-wide">
+                    <label for="image">Image link or path</label>
+                    <div class="adm-image-row">
+                        <input id="image" type="text" maxlength="200" placeholder="https://… or images/mug.jpg"
+                            autocomplete="off" spellcheck="false">
+                        <div class="adm-preview" id="preview" aria-hidden="true">
+                            <img id="preview-img" alt="">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="adm-field adm-wide">
+                    <label for="alt">Image description</label>
+                    <input id="alt" type="text" maxlength="200" placeholder="A plain ceramic mug" autocomplete="off">
+                </div>
+
+                <div class="adm-field adm-wide">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="3" maxlength="1000"></textarea>
+                </div>
+            </div>
+
+            <div class="adm-dialog-actions">
+                <button type="button" class="btn adm-ghost" id="cancel-btn">Cancel</button>
+                <button type="submit" class="btn" id="save-btn">
+                    <span class="adm-submit-label" id="save-label">Add product</span>
+                    <span class="adm-spinner" aria-hidden="true"></span>
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- ============ DELETE CONFIRMATION ============ -->
+    <dialog id="confirm-dialog" class="adm-dialog adm-dialog-sm" aria-labelledby="confirm-title"
+        aria-describedby="confirm-text">
+        <div class="adm-confirm-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+            </svg>
+        </div>
+        <h2 id="confirm-title">Delete this product?</h2>
+        <p id="confirm-text"></p>
+        <div class="adm-dialog-actions">
+            <button type="button" class="btn adm-ghost" id="confirm-cancel">Keep it</button>
+            <button type="button" class="btn adm-danger" id="confirm-ok">
+                <span class="adm-submit-label">Delete</span>
+                <span class="adm-spinner" aria-hidden="true"></span>
+            </button>
+        </div>
+    </dialog>
+
+    <!-- Toasts -->
+    <div class="adm-toasts" id="toasts" role="status" aria-live="polite"></div>
+
+    <!-- FOOTER (same as the shop pages) -->
+    <footer class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-col footer-brand">
+                <a class="brand-group" href="home.html">
+                    <img class="logo" src="images/Logo white.png" alt="">
+                    <span class="brand">Savory-X</span>
+                </a>
+                <p>Thoughtful essentials for your kitchen, home and workspace.</p>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p><small>&copy; <span id="year">2026</span> Savory-X. All rights reserved.</small></p>
+        </div>
+    </footer>
+</body>
+
+</html>

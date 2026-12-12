@@ -1,34 +1,8 @@
 /* ==========================================================
    Savory-X: shortcuts.css
-   Styles for the keyboard shortcut labels, the help window and
+   Styles for the footer shortcuts button, the help window and
    the "chosen card" outline. Load it after style.css / index.css.
    ========================================================== */
-
-/* ---------- Key labels next to buttons ----------
-   Phones have no keyboard, so the labels only show from 768px up. */
-.key-hint {
-    display: none;
-}
-
-@media (min-width: 768px) {
-    .key-hint {
-        display: inline-block;
-        margin-left: 0.5rem;
-        padding: 0 0.4rem;
-        font-family: var(--font-body);
-        font-size: 0.75rem;
-        font-weight: var(--weight-semibold);
-        line-height: 1.5;
-        border: 1px solid currentColor;
-        border-radius: 4px;
-        opacity: 0.85;
-    }
-
-    /* When shortcuts are switched off, hide the labels too */
-    .shortcuts-off .key-hint {
-        display: none;
-    }
-}
 
 /* ---------- Footer button that opens the help window ---------- */
 .shortcuts-link {

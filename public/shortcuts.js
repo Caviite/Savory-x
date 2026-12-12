@@ -7,8 +7,8 @@
       which page.
    2. One listener watches every key press and looks the key up in
       that list.
-   3. The same list builds the help window and the little key
-      labels, so they can never disagree with what the keys do.
+   3. The same list builds the help window, so it can never disagree
+      with what the keys do.
 
    SAFETY RULES
    - Shortcuts never fire while you are typing in a box.
@@ -197,7 +197,7 @@
     var bindings = [
         // ----- Every page -----
         { keys: ['h'], pages: 'all', text: 'Go to the Home page.', hint: '.site-nav a[href="index.html"]', run: function () { goPage('home', 'index.html', 'Home'); } },
-        { keys: ['p'], pages: 'all', text: 'Go to the Products page.', hint: '.site-nav a[href="products.html"]', run: function () { goPage('products', 'products.html', 'Products'); } },
+        { keys: ['p'], pages: 'all', text: 'Go to the Products page.', hint: '.site-nav a[href="products.html"]', run: function () { goPage('products', 'product.html', 'Products'); } },
         { keys: ['t'], pages: 'all', text: 'Go to the Track order page.', hint: '.site-nav a[href="track.html"]', run: function () { goPage('track', 'track.html', 'Track order'); } },
         { keys: ['c'], pages: 'all', text: 'Go to your cart.', hint: '.site-nav a[href="cart.html"]', run: function () { goPage('cart', 'cart.html', 'Cart'); } },
         { keys: ['?'], pages: 'all', text: 'Open this list of shortcuts.', run: function () { openDialog(); } },
@@ -261,19 +261,15 @@
         return names[key] || key.toUpperCase();
     }
 
-    /* ---------- Little key labels on buttons and links ---------- */
+    /* ---------- Hidden key hints for assistive technology (nothing is shown on screen) ---------- */
 
     function applyHints() {
         bindings.forEach(function (binding) {
             if (!binding.hint || !appliesHere(binding)) { return; }
             var label = displayKey(binding.keys[0]);
             $$(binding.hint).forEach(function (el) {
+                // Invisible: only tells screen readers which key triggers this element
                 el.setAttribute('aria-keyshortcuts', label.replace(/ /g, ''));
-                if (!$('.key-hint', el)) {
-                    var tag = makeEl('kbd', 'key-hint', label);
-                    tag.setAttribute('aria-hidden', 'true'); // the attribute above tells screen readers
-                    el.appendChild(tag);
-                }
             });
         });
     }
