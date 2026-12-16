@@ -26,7 +26,7 @@
         { id: 14, name: 'Scented Candle', category: 'house', price: 4800, description: 'Soy wax candle with lavender scent.', image: 'https://i.pinimg.com/236x/ee/89/db/ee89db66699a9735ae22df44ad01cea3.jpg' },
         { id: 15, name: 'Woven Storage Basket', category: 'house', price: 7200, description: 'Handwoven seagrass basket.', image: 'https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=400&q=80' },
         { id: 16, name: 'Wooden Picture Frame', category: 'house', price: 5200, description: 'A4 solid oak picture frame.', image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=400&q=80' },
-        { id: 17, name: 'Door Mat', category: 'house', price: 6000, description: 'Durable coir door mat.', image: 'https://i.pinimg.com/736x/74/51/2e/74512e33fc1d862880ad96ea9a57c2a8.jpg' },
+        { id: 17, name: 'Door Mat', category: 'house', price: 6000, description: 'Durable coir door mat.', image: '`https://i.pinimg.com/736x/74/51/2e/74512e33fc1d862880ad96ea9a57c2a8.jpg' },
         { id: 18, name: 'Laundry Hamper', category: 'house', price: 9500, description: 'Fabric laundry hamper with handles.', image: 'https://i.pinimg.com/736x/ba/6e/59/ba6e5963008e031cdfbfa4ab3c40637b.jpg' },
         { id: 19, name: 'Wall Clock', category: 'house', price: 8500, description: 'Minimalist wooden wall clock.', image: 'https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&w=400&q=80' },
         { id: 20, name: 'Throw Pillow Cover', category: 'house', price: 4500, description: 'Cotton canvas pillow cover.', image: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=400&q=80' },
@@ -43,6 +43,63 @@
         { id: 29, name: 'Cable Organizer', category: 'workspace', price: 3200, description: 'Leather cable clips.', image: 'https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&w=400&q=80' },
         { id: 30, name: 'Whiteboard', category: 'workspace', price: 14000, description: 'Small magnetic whiteboard.', image: 'https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=400&q=80' }
     ];
+
+    /* ---------- 1b. Live products from the server ----------
+       The list above is only a fallback (used if the server is off).
+       The real list comes from /api/products, so anything added on the
+       admin page shows up here. The last good answer is cached so the
+       cart and other pages have products straight away. */
+    var CACHE_KEY = 'savoryx-products-cache';
+
+    function cleanList(data) {
+        var list = Array.isArray(data) ? data : (data && Array.isArray(data.products) ? data.products : null);
+        if (!list) { return null; }
+        return list.filter(function (p) {
+            return p && p.id !== undefined && typeof p.name === 'string' && Number.isFinite(Number(p.price));
+        }).map(function (p) {
+            return {
+                id: Number(p.id),
+                name: String(p.name),
+                category: String(p.category || 'house'),
+                price: Number(p.price),
+                description: String(p.description || ''),
+                image: String(p.image || 'images/placeholder.jpg'),
+                stock: typeof p.stock === 'number' ? p.stock : undefined
+            };
+        });
+    }
+
+    function applyProducts(list) {
+        // Same array object, so window.SavoryX.products always stays current
+        PRODUCTS.length = 0;
+        list.forEach(function (p) { PRODUCTS.push(p); });
+    }
+
+    try {
+        var cached = cleanList(JSON.parse(localStorage.getItem(CACHE_KEY)));
+        if (cached && cached.length) { applyProducts(cached); }
+    } catch (e) { }
+
+    function refreshProducts() {
+        if (!window.fetch) { return; }
+        fetch('/api/products', { headers: { Accept: 'application/json' } })
+            .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error('bad status')); })
+            .then(function (data) {
+                var list = cleanList(data);
+                if (!list) { return; }
+                if (JSON.stringify(list) === JSON.stringify(PRODUCTS)) { return; }
+                applyProducts(list);
+                try { localStorage.setItem(CACHE_KEY, JSON.stringify(list)); } catch (e) { }
+                document.dispatchEvent(new CustomEvent('savoryx:products'));
+            })
+            .catch(function () { /* server off: keep what we have */ });
+    }
+
+    function esc(v) {
+        return String(v).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
 
     /* ---------- 2. State & Setup ---------- */
     var CART_KEY = 'savoryx-cart';
@@ -140,6 +197,8 @@
         announce: announce
     };
 
+    refreshProducts();
+
     // Pages without the product grid (cart, checkout, track...) only need the shared parts.
     if (!grid) {
         setupCommon();
@@ -169,26 +228,26 @@
             return '<li class="product-card">' +
                 '<article>' +
                 '<div class="card-media">' +
-                '<img src="' + p.image + '" alt="' + p.name + '" width="400" height="400" loading="lazy">' +
+                '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" width="400" height="400" loading="lazy">' +
                 '</div>' +
                 '<div class="card-body">' +
-                '<span class="card-category">' + p.category + '</span>' +
-                '<h3>' + p.name + '</h3>' +
+                '<span class="card-category">' + esc(p.category) + '</span>' +
+                '<h3>' + esc(p.name) + '</h3>' +
                 '<div class="card-bottom">' +
                 '<p class="price">\u20A6' + p.price.toLocaleString('en-NG') + '</p>' +
-                '<button class="cart-fab" type="button" data-add="' + p.id + '" aria-label="Add ' + p.name + ' to cart">' +
+                '<button class="cart-fab" type="button" data-add="' + p.id + '" aria-label="Add ' + esc(p.name) + ' to cart">' +
                 '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11l2-8H6"/></svg>' +
                 '</button>' +
                 '</div>' +
                 '</div>' +
-                '<a class="card-link" href="product.html?id=' + p.id + '" aria-label="View ' + p.name + '"></a>' +
+                '<a class="card-link" href="product.html?id=' + p.id + '" aria-label="View ' + esc(p.name) + '"></a>' +
                 '</article>' +
                 '</li>';
         }).join('');
 
         // Update counts
         resultsCount.textContent = 'Showing ' + filtered.length + ' product' + (filtered.length === 1 ? '' : 's');
-        countBadge.textContent = '(' + PRODUCTS.length + ')';
+        if (countBadge) { countBadge.textContent = '(' + PRODUCTS.length + ')'; }
 
         // Empty state
         if (filtered.length === 0) {
@@ -281,6 +340,9 @@
     window.addEventListener('popstate', function () {
         initFromURL();
     });
+
+    // Fresh list arrived from the server
+    document.addEventListener('savoryx:products', render);
 
     /* ---------- 7. Start ---------- */
     paintCartCount();

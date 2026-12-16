@@ -131,7 +131,7 @@
     transform-style: preserve-3d;
     transform: rotateX(var(--rx)) rotateY(var(--ry));
     transition: transform 0.25s ease-out;
-    animation: adm-card-in 0.95s var(--adm-ease) backwards;
+    animation: adm-card-in 0.7s var(--adm-ease) backwards;
 }
 
 .adm-login-card.is-tilting {
@@ -140,9 +140,9 @@
 
 /* The card turns away like a door once you are signed in */
 .adm-login-card.is-leaving {
-    transform: perspective(1400px) rotateY(-80deg) translateZ(-120px) scale(0.92);
+    transform: scale(1.08);
     opacity: 0;
-    transition: transform 0.65s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.55s ease-in 0.1s;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.8, 0.4), opacity 0.45s ease-in;
     pointer-events: none;
 }
 
@@ -578,7 +578,8 @@
     gap: 0.6rem;
 }
 
-.adm-add svg {
+.adm-add svg,
+.adm-shop svg {
     width: 1.1rem;
     height: 1.1rem;
     fill: none;
@@ -1254,25 +1255,21 @@
 @keyframes adm-card-in {
     from {
         opacity: 0;
-        translate: 0 60px;
-        rotate: x 22deg;
-        scale: 0.94;
+        scale: 0.88;
     }
 }
 
 @keyframes adm-rise {
     from {
         opacity: 0;
-        translate: 0 28px;
-        rotate: x -16deg;
-        scale: 0.97;
+        scale: 0.92;
     }
 }
 
 @keyframes adm-dialog-in {
     from {
         opacity: 0;
-        transform: perspective(1000px) rotateX(-16deg) translateY(28px) scale(0.95);
+        transform: scale(0.92);
     }
 }
 
@@ -1453,6 +1450,23 @@
         justify-content: center;
         padding: 2.5rem 3rem;
     }
+}
+
+/* Calmer card: a simple zoom, no mouse tilt */
+.adm-login-card,
+.adm-login-card.is-tilting {
+    transform: none;
+}
+
+.adm-login-card.is-leaving {
+    transform: scale(1.08);
+}
+
+.adm-stat,
+.adm-stat.is-tilting,
+.adm-card,
+.adm-card.is-tilting {
+    transform: none;
 }
 
 /* ---------- 9. Reduced motion ---------- */

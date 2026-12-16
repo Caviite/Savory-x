@@ -374,4 +374,7 @@
 
     loadCleanCart();
     renderCart(null, true);
+
+    // Fresh product list arrived from the server
+    document.addEventListener('savoryx:products', () => { loadCleanCart(); renderCart(); });
 })();

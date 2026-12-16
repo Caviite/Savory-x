@@ -319,5 +319,12 @@
         else { writeUrl('replace', null); }   // unknown id: tidy the address
     }
 
+    // A shared link to a product that only just arrived from the server
+    document.addEventListener('savoryx:products', function () {
+        var late = readId();
+        var found = late !== null && SX.findProduct(late);
+        if (found && !dialog.open) { openProduct(found.id, false); }
+    });
+
     setQty(MIN_QTY);
 })();
