@@ -80,9 +80,14 @@
         if (cached && cached.length) { applyProducts(cached); }
     } catch (e) { }
 
+    // Where the API lives. On Vercel the pages and the API are on different
+    // hosts, so calls go to Render. On localhost or Render itself they stay relative.
+    var RENDER_API = 'https://savory-x.onrender.com';   // <-- put your Render link here (no slash at the end)
+    var API_BASE = /^(localhost|127\.0\.0\.1)$|\.onrender\.com$/.test(location.hostname) ? '' : RENDER_API;
+
     function refreshProducts() {
         if (!window.fetch) { return; }
-        fetch('/api/products', { headers: { Accept: 'application/json' } })
+        fetch(API_BASE + '/api/products', { headers: { Accept: 'application/json' } })
             .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error('bad status')); })
             .then(function (data) {
                 var list = cleanList(data);

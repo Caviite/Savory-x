@@ -5,6 +5,14 @@ const mongoose = require('mongoose');
 
 const app = express();
 
+const cors = require('cors');
+app.set('trust proxy', 1);
+app.use(cors({
+    origin: ['https://savoryx.vercel.app'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
 if (!process.env.JWT_SECRET) {
     console.error('JWT_SECRET is missing in .env');
     process.exit(1);
