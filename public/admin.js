@@ -49,7 +49,7 @@
     /* ---------- 1. Header cart badge (the shop's JS is not loaded here) ---------- */
     // Where the API lives. On Vercel the pages and the API are on different
     // hosts, so calls go to Render. On localhost or Render itself they stay relative.
-    var RENDER_API = 'https://savory-x.onrender.com';   
+    var RENDER_API = 'https://savory-x.onrender.com';
     var API_BASE = /^(localhost|127\.0\.0\.1)$|\.onrender\.com$/.test(location.hostname) ? '' : RENDER_API;
 
     function paintCartCount() {
@@ -742,7 +742,7 @@
     loginView.addEventListener('pointerleave', function () {
         loginCard.classList.remove('is-tilting');
         setCardTilt(0, 0);
-    });/
+    });
 
     loginCard.addEventListener('focusin', function () { setCardTilt(0, 0); });
 
